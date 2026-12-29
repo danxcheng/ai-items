@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "ai_items_probe",
+  "version": "0.2.0",
+  "name": "AI Content Runtime Test Probe",
+  "description": "VM 测试专用客户端探针：执行测试指令、写状态报告、截图。",
+  "authors": ["阿砺"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {"client": ["com.danxcheng.aiitems.probe.AiItemsProbe"]},
+  "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": "*", "ai_items": "*"}
+}

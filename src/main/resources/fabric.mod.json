@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ai_items",
+  "version": "0.14.0",
+  "name": "AI Content Runtime",
+  "description": "AI Content Runtime 0.12：通用内容定义/程序化 VFX/双聊天窗口/权限与脚本宿主/多人内容同步。",
+  "authors": [
+    "阿砺",
+    "xc"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.danxcheng.aiitems.AiItems"
+    ],
+    "client": [
+      "com.danxcheng.aiitems.client.AiItemsClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "ai_items.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "item.ai_items.generic_item": "AI 内容载体（物品）",
+  "item.ai_items.generic_block_item": "AI 内容载体（方块）",
+  "entity.ai_items.generic_entity": "AI 内容实体",
+  "item.ai_items.dynamic_weapon": "动态武器",
+  "item.ai_items.dynamic_tool": "动态工具",
+  "item.ai_items.dynamic_consumable": "动态消耗品",
+  "item.ai_items.portal_visual": "秘法传送门"
+}

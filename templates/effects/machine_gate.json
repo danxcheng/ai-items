@@ -1,0 +1,195 @@
+{
+ "schema": "ai_items:effect/v1",
+ "id": "ai_items:machine_gate",
+ "revision": 1,
+ "metadata": {
+  "name": "机械星门"
+ },
+ "duration_ticks": 600,
+ "loop": true,
+ "parameters": {
+  "c1": "#7FE8FF",
+  "c2": "#D6F7FF",
+  "c3": "#5C7CFF"
+ },
+ "requirements": {
+  "permissions": [
+   "VFX_PLAY"
+  ]
+ },
+ "budgets": {
+  "max_particles": 600,
+  "max_geometry": 12000,
+  "max_world_blocks": 0
+ },
+ "resources": [],
+ "timeline": [
+  {
+   "id": "r_outer",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.7,
+    "thickness": 0.12,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 0,
+    "spin": 2.2,
+    "pulse": 0.25,
+    "alpha": 0.85,
+    "color": "$c1",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_mid",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.1,
+    "thickness": 0.1,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 0,
+    "spin": -3.0,
+    "pulse": 0.2,
+    "alpha": 0.65,
+    "color": "$c2",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_inner",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 2.5,
+    "thickness": 0.15,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 0,
+    "spin": 1.7,
+    "pulse": 0.3,
+    "alpha": 0.85,
+    "color": "$c3",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_gyro1",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.35,
+    "thickness": 0.08,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 55,
+    "spin": 1.1,
+    "pulse": 0.4,
+    "alpha": 0.55,
+    "color": "$c3",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_gyro2",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.35,
+    "thickness": 0.08,
+    "segments": 72,
+    "axis": "x",
+    "tilt": 35,
+    "spin": -1.4,
+    "pulse": 0.4,
+    "alpha": 0.5,
+    "color": "$c1",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "core_grid",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "energy_disc",
+   "ease": "linear",
+   "params": {
+    "radius": 2.15,
+    "segments": 64,
+    "alpha": 0.35,
+    "spin": 0.9,
+    "style": "web",
+    "axis": "z",
+    "color": "$c1",
+    "fade_in": 25,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "sparks",
+   "start": 0,
+   "duration": 600,
+   "track": "VFX",
+   "op": "arc",
+   "ease": "linear",
+   "params": {
+    "radius": 3.2,
+    "count": 10,
+    "jitter": 0.5,
+    "alpha": 0.9,
+    "speed": 2.2,
+    "color": "$c2"
+   }
+  },
+  {
+   "id": "ions",
+   "start": 0,
+   "duration": 600,
+   "track": "VFX",
+   "op": "particles",
+   "ease": "linear",
+   "params": {
+    "particle": "electric_spark",
+    "count": 260,
+    "radius": 3.3,
+    "speed": 0.03,
+    "y_offset": 0.2
+   }
+  },
+  {
+   "id": "open_s",
+   "start": 0,
+   "duration": 1,
+   "track": "AUDIO",
+   "op": "sound",
+   "params": {
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 0.8,
+    "pitch": 1.6
+   }
+  }
+ ]
+}

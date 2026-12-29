@@ -1,0 +1,9 @@
+{
+  "item.ai_items.generic_item": "AI Content Carrier (Item)",
+  "item.ai_items.generic_block_item": "AI Content Carrier (Block)",
+  "entity.ai_items.generic_entity": "AI Content Entity",
+  "item.ai_items.dynamic_weapon": "Dynamic Weapon",
+  "item.ai_items.dynamic_tool": "Dynamic Tool",
+  "item.ai_items.dynamic_consumable": "Dynamic Consumable",
+  "item.ai_items.portal_visual": "Mystic Portal"
+}

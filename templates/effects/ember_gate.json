@@ -1,0 +1,153 @@
+{
+ "schema": "ai_items:effect/v1",
+ "id": "ai_items:ember_gate",
+ "revision": 1,
+ "metadata": {
+  "name": "余烬之门"
+ },
+ "duration_ticks": 600,
+ "loop": true,
+ "parameters": {
+  "c1": "#FF7A3C",
+  "c2": "#FFD36E",
+  "c3": "#B3261E"
+ },
+ "requirements": {
+  "permissions": [
+   "VFX_PLAY"
+  ]
+ },
+ "budgets": {
+  "max_particles": 600,
+  "max_geometry": 12000,
+  "max_world_blocks": 0
+ },
+ "resources": [],
+ "timeline": [
+  {
+   "id": "r_outer",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.5,
+    "thickness": 0.18,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 0,
+    "spin": 1.4,
+    "pulse": 0.5,
+    "alpha": 0.85,
+    "color": "$c1",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_inner",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 2.6,
+    "thickness": 0.14,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 10,
+    "spin": -1.9,
+    "pulse": 0.35,
+    "alpha": 0.85,
+    "color": "$c2",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_cross",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.0,
+    "thickness": 0.1,
+    "segments": 72,
+    "axis": "x",
+    "tilt": 45,
+    "spin": 0.8,
+    "pulse": 0.4,
+    "alpha": 0.55,
+    "color": "$c3",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "flame_surface",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "energy_disc",
+   "ease": "linear",
+   "params": {
+    "radius": 2.2,
+    "segments": 64,
+    "alpha": 0.45,
+    "spin": -1.0,
+    "style": "vortex",
+    "axis": "z",
+    "color": "$c3",
+    "fade_in": 25,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "fire_arcs",
+   "start": 0,
+   "duration": 600,
+   "track": "VFX",
+   "op": "arc",
+   "ease": "linear",
+   "params": {
+    "radius": 3.1,
+    "count": 6,
+    "jitter": 0.7,
+    "alpha": 0.9,
+    "speed": 1.2,
+    "color": "$c2"
+   }
+  },
+  {
+   "id": "embers",
+   "start": 0,
+   "duration": 600,
+   "track": "VFX",
+   "op": "particles",
+   "ease": "linear",
+   "params": {
+    "particle": "flame",
+    "count": 240,
+    "radius": 3.2,
+    "speed": 0.04,
+    "y_offset": 0.2
+   }
+  },
+  {
+   "id": "open_s",
+   "start": 0,
+   "duration": 1,
+   "track": "AUDIO",
+   "op": "sound",
+   "params": {
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 0.9,
+    "pitch": 1.1
+   }
+  }
+ ]
+}

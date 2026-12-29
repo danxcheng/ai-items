@@ -1,0 +1,153 @@
+{
+ "schema": "ai_items:effect/v1",
+ "id": "ai_items:verdant_gate",
+ "revision": 1,
+ "metadata": {
+  "name": "翠境之门"
+ },
+ "duration_ticks": 600,
+ "loop": true,
+ "parameters": {
+  "c1": "#4BE38A",
+  "c2": "#B6FF8C",
+  "c3": "#1F7A4C"
+ },
+ "requirements": {
+  "permissions": [
+   "VFX_PLAY"
+  ]
+ },
+ "budgets": {
+  "max_particles": 600,
+  "max_geometry": 12000,
+  "max_world_blocks": 0
+ },
+ "resources": [],
+ "timeline": [
+  {
+   "id": "r_outer",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 3.3,
+    "thickness": 0.16,
+    "segments": 72,
+    "axis": "z",
+    "tilt": 0,
+    "spin": 1.0,
+    "pulse": 0.4,
+    "alpha": 0.85,
+    "color": "$c1",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_inner",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 2.4,
+    "thickness": 0.12,
+    "segments": 72,
+    "axis": "z",
+    "tilt": -12,
+    "spin": -1.4,
+    "pulse": 0.3,
+    "alpha": 0.85,
+    "color": "$c2",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "r_side",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "ring",
+   "ease": "linear",
+   "params": {
+    "radius": 2.9,
+    "thickness": 0.12,
+    "segments": 72,
+    "axis": "x",
+    "tilt": 60,
+    "spin": 0.65,
+    "pulse": 0.4,
+    "alpha": 0.5,
+    "color": "$c3",
+    "fade_in": 20,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "leaf_web",
+   "start": 0,
+   "duration": 600,
+   "track": "GEOMETRY",
+   "op": "energy_disc",
+   "ease": "linear",
+   "params": {
+    "radius": 2.1,
+    "segments": 64,
+    "alpha": 0.4,
+    "spin": -0.7,
+    "style": "web",
+    "axis": "z",
+    "color": "$c1",
+    "fade_in": 25,
+    "fade_out": 20
+   }
+  },
+  {
+   "id": "wind_arcs",
+   "start": 0,
+   "duration": 600,
+   "track": "VFX",
+   "op": "arc",
+   "ease": "linear",
+   "params": {
+    "radius": 2.9,
+    "count": 5,
+    "jitter": 0.4,
+    "alpha": 0.9,
+    "speed": 1.0,
+    "color": "$c2"
+   }
+  },
+  {
+   "id": "spores",
+   "start": 0,
+   "duration": 600,
+   "track": "VFX",
+   "op": "particles",
+   "ease": "linear",
+   "params": {
+    "particle": "happy_villager",
+    "count": 200,
+    "radius": 3.0,
+    "speed": 0.025,
+    "y_offset": 0.2
+   }
+  },
+  {
+   "id": "open_s",
+   "start": 0,
+   "duration": 1,
+   "track": "AUDIO",
+   "op": "sound",
+   "params": {
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 0.8,
+    "pitch": 1.4
+   }
+  }
+ ]
+}
