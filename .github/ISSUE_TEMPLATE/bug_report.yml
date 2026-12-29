@@ -1,0 +1,30 @@
+name: Bug report / 复现报告
+description: 报告渲染、同步、命令、崩溃等问题（请脱敏）
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ 请不要上传存档、token/cookie/API key 或含个人信息的截图/日志。原型项目，破坏性测试请用备份副本世界。"
+  - type: input
+    id: version
+    attributes: {label: "ai-items 版本/commit", placeholder: "0.14.0 / commit"}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: "环境", placeholder: "Minecraft 26.3 / Fabric Loader / Fabric API / Java / 显卡驱动 / Iris+光影"}
+    validations: {required: true}
+  - type: dropdown
+    id: mode
+    attributes: {label: "运行模式", options: ["单人", "双客户端/局域网", "专用服务端", "其他"]}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: "复现步骤", placeholder: "1. ... 2. ..."}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: "预期 vs 实际", placeholder: "预期：... 实际：..."}
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes: {label: "脱敏日志/截图", description: "删除路径、用户名、token、聊天隐私"}

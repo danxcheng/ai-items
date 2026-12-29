@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全问题（私下报告）
+    url: https://github.com/danxcheng/ai-items/security/advisories/new
+    about: 请不要公开贴出 token/漏洞细节

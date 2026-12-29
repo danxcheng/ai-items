@@ -1,0 +1,14 @@
+name: Help wanted / 认领问题
+description: 认领或补充 help wanted issue
+labels: ["help wanted"]
+body:
+  - type: input
+    id: issue
+    attributes: {label: "对应 Issue 编号", placeholder: "#1"}
+    validations: {required: true}
+  - type: input
+    id: exp
+    attributes: {label: "你的相关经验", placeholder: "Fabric 26.3 / Mixin / 渲染 / 安全 / 前端 ..."}
+  - type: textarea
+    id: plan
+    attributes: {label: "打算怎么帮", placeholder: "设计建议 / 最小复现 / PR 计划 / 测试结果"}
